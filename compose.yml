@@ -1,0 +1,23 @@
+# Optional: local PostgreSQL for development.
+#   docker compose up -d
+# Creates the dev database "task_manager"; the init script adds "task_manager_test".
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: taskapp
+      POSTGRES_PASSWORD: taskapp # local development only
+      POSTGRES_DB: task_manager
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/10-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskapp -d task_manager"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  pgdata:
