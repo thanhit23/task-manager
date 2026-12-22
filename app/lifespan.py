@@ -17,7 +17,7 @@ def make_lifespan(settings: Settings):
     engine = build_engine(settings)
     app.state.settings = settings
     app.state.engine = engine
-    app.state.factory = build_session_factory(engine)
+    app.state.session_factory = build_session_factory(engine)
     app.state.db_semaphore = asyncio.Semaphore(settings.statistics_max_concurrency)
     logger.info("Worker %s started, engine created", os.getpid())
 
