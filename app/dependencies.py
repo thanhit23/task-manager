@@ -1,4 +1,5 @@
 
+from app.services.task import TaskService
 from app.schemas import TenantContext
 from app.repositories.tenant import TenantRepository
 from app.exceptions import AuthenticationFailed, TenantAccessDenied, InsufficientRole
@@ -6,7 +7,7 @@ from app.models import User
 from app.database import get_session
 from fastapi import Depends, Header, Request
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy.sql.annotation import Annotated
+from typing import Annotated
 
 SessionDep = Annotated[AsyncSession, Depends(get_session)]
 
@@ -47,5 +48,9 @@ async def require_admin(ctx: TenantCtx) -> TenantContext:
   return ctx
 
 AdminCtx = Annotated[TenantContext, Depends(require_admin)]
-  
+
+def get_task_service(session: SessionDep, context: TenantCtx) -> TaskService:
+  return TaskService(session, context)
+
+TaskServiceDep = Annotated[TaskService, Depends(get_task_service)]
   

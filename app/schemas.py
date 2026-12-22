@@ -59,6 +59,7 @@ class TaskListParams(BaseModel):
   page_size: int = Field(default=20, ge=1, le=100)
   status: TaskStatus | None = None
   q: str | None = Field(default=None, min_length=1, max_length=100)
+  created_by: int | None = None
   sort: Literal["created_at", "-created_at"] = "-created_at"
 
 class TenantRead(BaseModel):
