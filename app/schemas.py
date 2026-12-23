@@ -77,8 +77,11 @@ class StatisticsRead(BaseModel):
   task_limit: int
 
 class HealthRead(BaseModel):
-  status: Literal["OK"]
-  ptd: int
+  status: Literal["ok"]
+  pid: int
+
+class HealthReady(BaseModel):
+  status: Literal["ok"] = "ok"
 
 class ErrorResponse(BaseModel):
   error_code: str

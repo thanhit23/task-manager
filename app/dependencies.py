@@ -1,4 +1,5 @@
 
+from app.services.health import HealthService
 from app.services.task import TaskService
 from app.schemas import TenantContext
 from app.repositories.tenant import TenantRepository
@@ -54,3 +55,8 @@ def get_task_service(session: SessionDep, context: TenantCtx) -> TaskService:
 
 TaskServiceDep = Annotated[TaskService, Depends(get_task_service)]
   
+
+def get_health_service(session: SessionDep) -> HealthService:
+  return HealthService(session)
+
+HealthServiceDep = Annotated[HealthService, Depends(get_health_service)]
