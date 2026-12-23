@@ -4,7 +4,7 @@ from fastapi import FastAPI
 
 from app.lifespan import make_lifespan
 from app.config import Settings, get_settings
-from app.routers import health, tenant
+from app.routers import health, task, tenant
 from app.exceptions import register_exception_handlers
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -21,6 +21,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
   register_exception_handlers(app)
   app.include_router(health.router)
   app.include_router(tenant.router)
+  app.include_router(task.router)
 
   return app
 
