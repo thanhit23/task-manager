@@ -24,7 +24,9 @@ class TaskService:
       status=params.status,
       q=params.q,
       created_by=params.created_by,
-      newest_first=params.sort == "-created_at"
+      overdue=params.overdue,
+      newest_first=params.sort == "-created_at",
+      last_updated_first=params.sort == "-updated_at"
     )
     total = await self.tasks.count(status=params.status, q=params.q)
 
@@ -52,7 +54,8 @@ class TaskService:
       return await self.tasks.create(
         title=data.title,
         description=data.description,
-        status=data.status
+        status=data.status,
+        due_date=data.due_date
       )
 
   async def update_task(self, task_id: int, data: TaskUpdate) -> Task:
